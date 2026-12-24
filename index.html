@@ -4,412 +4,267 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>KODIWARAN | Natural Home-Made Cosmetics</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=connect_without_contact" />
 <style>
-.material-symbols-outlined {
-  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-  width:24px; overflow:hidden; white-space:nowrap;
-}
-/* KODIWARAN BLUE COLOUR THEME */
-:root {
-  --primary:#02246C; --royal-blue:#0758AF; --ocean-blue:#0181DC;
-  --sky-blue:#BCE1FB; --ice-blue:#D9F1FD; --white:#FFFFFF;
-  --text-muted:#647B96; --border:#C6DFF3;
-  --shadow:0 8px 25px rgba(2,36,108,.10);
-}
-* { box-sizing:border-box; margin:0; padding:0; }
-html { scroll-behavior:smooth; }
-body { font-family:Arial,sans-serif; background:var(--white); color:var(--primary); }
-
-header {
-  padding:38px 18px; text-align:center; color:var(--white);
-  background:linear-gradient(120deg,var(--primary),var(--royal-blue),var(--ocean-blue));
-  background-size:200% 200%; animation:gradient 8s infinite alternate;
-}
-header h1 { font-size:38px; letter-spacing:5px; }
-header p { margin-top:12px; letter-spacing:3px; font-size:14px; }
-
-nav {
-  padding:17px; text-align:center; background:var(--white);
-  position:sticky; top:0; z-index:100;
-  box-shadow:0 3px 15px rgba(2,36,108,.10);
-}
-nav a { color:var(--primary); text-decoration:none; margin:0 15px; font-weight:bold; }
-nav a:hover { color:var(--ocean-blue); }
-
-.hero {
-  padding:75px 20px; text-align:center;
-  background:linear-gradient(135deg,var(--ice-blue),var(--white),var(--sky-blue));
-}
-.hero h2 { font-size:36px; margin-bottom:18px; }
-.hero p { font-size:17px; color:var(--royal-blue); line-height:1.6; }
-
-.container { max-width:1200px; margin:auto; padding:45px 20px; }
-.section-title { text-align:center; margin-bottom:30px; }
-.section-title h2 { font-size:30px; margin-bottom:10px; }
-.section-title p { color:var(--text-muted); }
-
-.menu { position:relative; max-width:320px; margin:0 auto; text-align:center; }
-#menuButton, #filters button {
-  width:100%; padding:15px 20px; font:bold 16px Arial,sans-serif; cursor:pointer;
-}
-#menuButton { border:0; border-radius:30px; background:var(--primary); color:var(--white); }
-.arrow { display:inline-block; transition:transform .3s; }
-#menuButton[aria-expanded="true"] .arrow { transform:rotate(180deg); }
-#filters {
-  position:absolute; left:0; right:0; top:100%; z-index:10; margin-top:8px; padding:10px 10px 2px;
-  max-height:60vh; overflow-y:auto; background:var(--white);
-  border:1px solid var(--border); border-radius:18px; box-shadow:var(--shadow);
-}
-#filters button {
-  display:block; margin-bottom:8px; border:2px solid var(--border); border-radius:14px;
-  background:var(--white); color:var(--primary);
-  animation:slide .35s ease both;
-}
-#filters button:hover, #filters button[aria-pressed="true"] { background:var(--ice-blue); border-color:var(--ocean-blue); }
-.animate .card { animation:slide .45s ease backwards; }
-.animate .card:nth-child(2) { animation-delay:.1s; }
-.animate .card:nth-child(3) { animation-delay:.2s; }
-.animate .card:nth-child(n+4) { animation-delay:.3s; }
-@keyframes slide { from { opacity:0; transform:translateY(-14px); } to { opacity:1; transform:none; } }
-#status { text-align:center; color:var(--text-muted); font-size:14px; margin:20px 0; }
-
-.products { margin-top:20px; display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,280px)); justify-content:center; gap:25px; }
-.card {
-  background:var(--white); border:1px solid var(--border); border-radius:18px;
-  padding:20px; text-align:center; box-shadow:var(--shadow); transition:.35s;
-}
-.card:hover { transform:translateY(-8px); border-color:var(--ocean-blue); }
-.product-image, .placeholder {
-  width:100%; height:185px; border-radius:13px; margin-bottom:15px;
-}
-.product-image { object-fit:contain; background:var(--ice-blue); }
-.placeholder {
-  display:grid; place-items:center; font-weight:bold; letter-spacing:3px;
-  background:linear-gradient(135deg,var(--ice-blue),var(--sky-blue));
-}
-.card h3 { margin:10px 0; font-size:20px; }
-.benefits { font-size:14px; color:var(--text-muted); line-height:1.6; min-height:45px; }
-.price { margin:15px 0; font-size:22px; font-weight:bold; color:var(--royal-blue); }
-.old-price { color:#929EAE; text-decoration:line-through; font-size:14px; margin-left:7px; }
-.offer { color:#D14A36; font-size:12px; margin-top:5px; }
-.stock { font-size:13px; color:var(--royal-blue); margin-top:10px; }
-.sold { color:#C62828; font-weight:bold; }
-
-footer { background:var(--primary); color:var(--white); padding:38px 15px; text-align:center; }
-footer h2 { letter-spacing:4px; margin-bottom:12px; }
-footer p { margin:10px 0; font-size:14px; }
-footer a { color:var(--sky-blue); text-decoration:none; }
-footer a:hover { color:var(--white); text-decoration:underline; }
-
-@keyframes gradient { from { background-position:0% 50%; } to { background-position:100% 50%; } }
-
-@media(max-width:600px) {
-  header h1 { font-size:28px; }
-  header p { font-size:11px; letter-spacing:2px; }
-  .hero { padding:55px 15px; }
-  .hero h2 { font-size:26px; }
-  nav { padding:14px 5px; }
-  nav a { margin:0 7px; font-size:13px; }
-  .container { padding:30px 12px; }
-  .section-title h2 { font-size:24px; }
-  .products { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
-  .card { padding:12px; }
-  .product-image, .placeholder { height:130px; }
-  .card h3 { font-size:16px; }
-  .benefits { font-size:12px; }
-  .price { font-size:17px; }
-}
-@media(prefers-reduced-motion:reduce) {
-  * { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
-}
-/* All screens */
-body { min-height:100vh; display:flex; flex-direction:column; -webkit-text-size-adjust:100%; }
-.container { flex:1 0 auto; width:100%; padding-left:max(12px, env(safe-area-inset-left)); padding-right:max(12px, env(safe-area-inset-right)); }
-.card { display:flex; flex-direction:column; min-width:0; overflow-wrap:anywhere; }
-.benefits { flex-grow:1; }
-button { -webkit-tap-highlight-color:transparent; }
-button:focus-visible, a:focus-visible { outline:3px solid var(--ocean-blue); outline-offset:2px; }
-@media(max-width:359px) { .products { grid-template-columns:1fr; } }
-/* Floating enquiry button, bottom left */
-.enquiry {
-  position:fixed; z-index:200;
-  left:16px; left:calc(16px + env(safe-area-inset-left));
-  bottom:16px; bottom:calc(16px + env(safe-area-inset-bottom));
-  display:flex; align-items:center; padding:13px 20px; border-radius:30px;
-  background:var(--primary); color:var(--white); border:2px solid var(--white);
-  box-shadow:0 8px 22px rgba(2,36,108,.35); text-decoration:none; font-weight:bold;
-  animation:enter .6s ease both;
-}
-.enquiry .material-symbols-outlined { margin-right:8px; }
-footer { padding-bottom:100px; }
-@keyframes enter { from { opacity:0; transform:translateX(-30px); } to { opacity:1; transform:none; } }
-/* Round enquiry button: icon above, text below */
-.enquiry {
-  width:78px; height:78px; padding:0; border-radius:50%;
-  flex-direction:column; justify-content:center; font-size:12px;
-}
-.enquiry .material-symbols-outlined { margin:0 0 3px; animation:wiggle 2.5s ease-in-out infinite; }
-.enquiry .label { animation:textIn 3s ease infinite; }
-.enquiry::after {
-  content:""; position:absolute; top:-2px; right:-2px; bottom:-2px; left:-2px;
-  border:2px solid var(--ocean-blue); border-radius:50%; pointer-events:none;
-  animation:pulse 2s ease-out infinite;
-}
-header h1 { animation:slide .8s ease both; }
-header p { animation:textIn2 .9s .3s ease both; }
-#menuButton { transition:transform .2s, box-shadow .2s; }
-#menuButton:hover { transform:translateY(-2px); box-shadow:var(--shadow); }
-.product-image { transition:transform .35s; }
-.card:hover .product-image { transform:scale(1.05); }
-@keyframes pulse { from { transform:scale(1); opacity:.8; } to { transform:scale(1.4); opacity:0; } }
-@keyframes wiggle { 0%,70%,100% { transform:rotate(0); } 78% { transform:rotate(-15deg); } 86% { transform:rotate(15deg); } }
-@keyframes textIn { 0% { opacity:0; transform:translateX(-12px); } 20%,90% { opacity:1; transform:none; } 100% { opacity:0; transform:translateX(8px); } }
-@keyframes textIn2 { from { opacity:0; transform:translateX(-30px); } to { opacity:1; transform:none; } }
-@media(prefers-reduced-motion:reduce) {
-  *, *::before, *::after { animation:none !important; transition:none !important; }
-}
+:root{--navy:#02246C;--blue:#0758AF;--ocean:#0181DC;--ice:#D9F1FD;--edge:#9CC8EC;--pink:#B4235A;--spring:cubic-bezier(.3,1.5,.5,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;color:var(--navy);background:#fff;min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden}
+header,footer{text-align:center;color:#fff;background:linear-gradient(120deg,var(--navy),var(--blue),var(--ocean));padding:18px 12px}
+header{padding-top:calc(18px + env(safe-area-inset-top))}
+header h1{font-size:clamp(26px,6vw,38px);letter-spacing:4px;animation:rise .7s both}
+header p{margin-top:6px;font-size:12px;letter-spacing:2px;animation:rise .7s .15s both}
+footer{background:var(--navy);font-size:14px;padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+footer a{color:#BCE1FB}
+main{flex:1 0 auto;width:100%;max-width:1400px;margin:auto;padding:14px 12px 22px;padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+#tabs{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+#pill{position:absolute;top:0;left:0;border-radius:30px;background:var(--navy);transition:transform .45s var(--spring),width .45s var(--spring)}
+button{font:bold 13px Arial,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:active{scale:.94}
+button:focus-visible,a:focus-visible{outline:3px solid var(--ocean);outline-offset:2px}
+#tabs button{position:relative;overflow:hidden;padding:10px 15px;border:2px solid var(--edge);border-radius:30px;background:transparent;color:var(--navy);transition:color .25s}
+#tabs button[aria-pressed=true]{color:#fff;border-color:transparent}
+#tabs .offers{border-color:var(--pink);animation:halo 2s ease-in-out infinite}
+#tabs button[aria-pressed=true]::after,#tabs .offers::after,.card:hover .media::after,.badge::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-20deg);animation:sweep 2.6s infinite;pointer-events:none}
+#status{text-align:center;font-size:13px;color:#647B96;margin-top:10px}
+#status:empty{display:none}
+#products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px;transition:opacity .16s,transform .16s}
+#products.out{opacity:0;transform:scale(.97) translateY(8px)}
+.card{display:flex;flex-direction:column;min-width:0;overflow:hidden;background:#fff;border:2px solid var(--edge);border-radius:14px;text-align:center;overflow-wrap:anywhere;opacity:0;--x:0deg;--y:0deg}
+.card.show{opacity:1;animation:reveal .6s var(--spring) backwards;transform:perspective(800px) rotateX(var(--x)) rotateY(var(--y));transition:transform .2s,box-shadow .3s,border-color .3s}
+.card:hover{border-color:var(--ocean);box-shadow:0 10px 28px rgba(1,129,220,.28)}
+.card.combo{border-color:var(--pink);background:linear-gradient(#fff,#FFF1F6)}
+.media{position:relative;overflow:hidden;background:var(--ice)}
+.media img,.ph{display:flex;align-items:center;justify-content:center;width:100%;height:140px;object-fit:contain;font-weight:bold;letter-spacing:2px;transition:transform .4s}
+.card:hover .media img,.card:hover .ph{transform:scale(1.07)}
+.badge{position:absolute;top:7px;left:7px;max-width:calc(100% - 14px);overflow:hidden;padding:5px 8px;border-radius:8px;color:#fff;font-size:10px;font-weight:bold;background:linear-gradient(120deg,var(--pink),#D14A36);animation:pop .5s .25s var(--spring) both}
+.body{display:flex;flex-direction:column;align-items:center;flex:1;padding:10px;gap:7px}
+h3{font-size:15px;background:linear-gradient(var(--pink),var(--pink)) center bottom/0 2px no-repeat;transition:background-size .3s,color .3s}
+.card:hover h3{background-size:100% 2px;color:var(--blue)}
+.text{font-size:12px;line-height:1.5;color:#647B96}
+.items{list-style:none;font-size:12px}
+.items li{transition:transform .3s}
+.card:hover .items li{transform:translateX(5px)}
+.price{margin-top:auto;font-size:19px;font-weight:bold;color:var(--blue)}
+.old{position:relative;margin-left:7px;font-size:13px;font-weight:normal;color:#76849A;display:inline-block}
+.old::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:currentColor;transform-origin:left;animation:strike .7s .4s both}
+.save{font-size:12px;font-weight:bold;color:var(--pink)}
+.flash{animation:flash 1s}
+.stock{max-width:100%;padding:6px 10px;border-radius:30px;font-size:11px;font-weight:bold;background:#E7F6EC;color:#17663A;animation:pop .5s .35s var(--spring) both}
+.steady{background:#E8F1FF;color:#0A4A96}.fast{background:#FFF4DC;color:#7A5200}
+.low,.last{background:#FDE7EF;color:#9C1148;animation:wiggle 2.5s ease-in-out infinite}
+.sold{background:#eee;color:#8a1f1f}.ask{background:var(--ice);color:var(--navy)}
+.view{position:relative;overflow:hidden;width:100%;padding:9px;border:0;border-radius:10px;background:var(--navy);color:#fff;transition:transform .3s var(--spring)}
+.view:hover{transform:translateY(-2px)}
+.ripple{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;background:#fff;pointer-events:none;animation:ripple .6s forwards}
+dialog{margin:auto;width:min(420px,92vw);max-height:88vh;overflow:auto;border:2px solid var(--edge);border-radius:16px;color:var(--navy)}
+dialog[open]{animation:reveal .4s var(--spring)}
+dialog::backdrop{background:rgba(2,20,60,.6)}
+dialog .card{opacity:1;border:0;box-shadow:none}
+dialog .view{display:none}
+#close{display:block;width:100%;padding:12px;border:0;background:var(--ice);color:var(--navy)}
+@media(min-width:601px){#products{grid-template-columns:repeat(auto-fit,minmax(250px,300px));justify-content:center;gap:18px}.media img,.ph{height:200px}h3{font-size:19px}}
+@media(max-width:339px){#products{grid-template-columns:1fr}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@keyframes reveal{from{opacity:0;transform:perspective(800px) translateY(30px) rotateX(10deg) scale(.95)}}
+@keyframes pop{from{opacity:0;transform:scale(.4)}}
+@keyframes strike{from{transform:scaleX(0)}}
+@keyframes sweep{60%,100%{left:140%}}
+@keyframes halo{50%{box-shadow:0 0 0 5px rgba(180,35,90,.2)}}
+@keyframes wiggle{80%,100%{transform:none}85%{transform:rotate(-4deg) scale(1.05)}92%{transform:rotate(4deg) scale(1.05)}}
+@keyframes flash{30%{background:#FFF0A8}}
+@keyframes ripple{to{transform:scale(18);opacity:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-
-<header>
-  <h1>KODIWARAN</h1>
-  <p>NATURAL HOME-MADE COSMETICS</p>
-</header>
-
-<main class="container">
-  <div class="menu">
-    <button type="button" id="menuButton" aria-expanded="false" aria-controls="filters">
-      <span id="menuLabel">All products</span> <span class="arrow">▾</span>
-    </button>
-    <div id="filters" hidden></div>
-  </div>
+<header><h1>KODIWARAN</h1><p>NATURAL HOME-MADE COSMETICS</p></header>
+<main>
+  <nav id="tabs" aria-label="Product categories"></nav>
   <div id="status" role="status">Loading...</div>
-  <div class="products animate" id="products"></div>
+  <div id="products"></div>
 </main>
-
-<!-- <a class="enquiry" href="https://wa.me/916382212097" target="_blank" rel="noopener">
-  <span class="material-symbols-outlined" aria-hidden="true">connect_without_contact</span>
-  <span class="label">Enquiry</span>
-</a> -->
-
-<footer id="contact">
-  <h2>KODIWARAN</h2>
-  <p>Made with Love &amp; Nature</p>
-  <p>Instagram:
-    <a href="https://www.instagram.com/kodiwarancosmetics/" target="_blank" rel="noopener">@kodiwarancosmetics</a>
-  </p>
-  <p>© <span id="year"></span> Kodiwaran Cosmetics</p>
-</footer>
-
+<dialog id="quick"><div id="detail"></div><button id="close" type="button">Close</button></dialog>
+<footer><p>Made with Love &amp; Nature · Instagram: <a href="https://www.instagram.com/kodiwarancosmetics/" target="_blank" rel="noopener">@kodiwarancosmetics</a></p></footer>
 <script>
-/* GOOGLE SHEET */
-const SHEET_ID = "168XHgIz1hpiFugNCKceFU_qI21IeRfU6HoGMt2f4HJo";
-const SHEET_URL =
-  "https://docs.google.com/spreadsheets/d/" + SHEET_ID +
-  "/gviz/tq?headers=1";  /* reads the first tab */
+const SHEET_URL = "https://docs.google.com/spreadsheets/d/168XHgIz1hpiFugNCKceFU_qI21IeRfU6HoGMt2f4HJo/gviz/tq?headers=1";
+const CATEGORIES = ["Glycerine soap", "Face Wash", "Shampoo", "Lip Balm"];
+/* [minimum quantity, badge, style] */
+const STOCK = [[100,"Salon Ready",""],[50,"Fresh Batch",""],[20,"Beauty Favorite","steady"],[10,"Selling Fast","fast"],[5,"Limited Stock","low"],[1,"Last Drop! Hurry","last"]];
+/* [minimum discount %, badge] */
+const TIERS = [[40,"Festival Glow Offer"],[25,"Special Edition Offer"],[15,"Limited Drop"],[0,"Special Offer"]];
 
-/* Check for changes every 15 seconds */
-const REFRESH_TIME = 15000;
+const $ = id => document.getElementById(id);
+const key = t => String(t || "").trim().toLowerCase();
+const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+const num = v => { const c = String(v || "").replace(/[₹,\s]/g, ""); return c === "" ? NaN : Number(c); };
+const rupees = n => "₹" + n.toLocaleString("en-IN");
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let products = [], active = "All", lastData = null, loading = false;
+const seen = {};
 
-let lastData = null;
-let loading = false;
+function details(p) {
+  const original = num(p["original price (inr)"]), offer = num(p["offer price (inr)"]);
+  const price = offer > 0 ? offer : original;
+  const off = offer > 0 && original > offer;
+  const percent = off ? Math.round((original - offer) / original * 100) : 0;
+  const type = key(p["offer type"]);
+  const hidden = ["off", "no", "none"].includes(type);
+  const combo = !hidden && (type.includes("combo") || !!p["combo items"]);
+  const isOffer = !hidden && (off || type !== "" || combo);
+  const badge = !isOffer ? "" : p["offer label"] || (combo ? "Combo Glow Deal" : type.includes("new") ? "New Launch Offer" : TIERS.find(t => percent >= t[0])[1]);
+  return { original, price, off, percent, combo, isOffer, badge };
+}
 
-/* Load the sheet with a <script> tag (works where fetch() is blocked) */
+function stock(qty) {
+  if (!qty) return '<p class="stock ask">Contact for availability</p>';
+  const n = Math.floor(num(qty));
+  if (n <= 0 || /sold|out of stock/i.test(qty)) return '<p class="stock sold">Sold Out</p>';
+  const level = STOCK.find(l => n >= l[0]);
+  return level ? `<p class="stock ${level[2]}">${level[1]} · ${n} left</p>` : `<p class="stock ask">${esc(qty)}</p>`;
+}
+
+function card(p, i) {
+  const d = details(p), name = esc(p["product name"]);
+  const image = (p["image url"] || "").replace(/^https:\/\/drive\.google\.com\/(?:file\/d\/|open\?id=)([\w-]+).*$/, "https://drive.google.com/thumbnail?id=$1&sz=w600");
+  const before = seen[p["product name"]];
+  const changed = before !== undefined && before !== d.price;
+  const from = before !== undefined ? before : d.off ? d.original : d.price;
+  const count = (a, b, money) => `<span data-from="${a}" data-to="${b}" data-money="${money}">${money ? rupees(b) : b}</span>`;
+  const items = (p["combo items"] || "").split(/[+,\n]/).map(t => t.trim()).filter(Boolean);
+  return `<article class="card ${d.combo && active === "Offers" ? "combo" : ""}" data-i="${i}">
+    <div class="media">${/^https:\/\//i.test(image) ? `<img src="${esc(image)}" alt="${name}" loading="lazy" onerror="this.outerHTML='<div class=ph>KODIWARAN</div>'">` : '<div class="ph">KODIWARAN</div>'}${d.badge ? `<span class="badge">${esc(d.badge)}</span>` : ""}</div>
+    <div class="body"><h3>${name}</h3>
+      ${items.length ? `<ul class="items">${items.map(t => `<li>+ ${esc(t)}</li>`).join("")}</ul>` : ""}
+      <p class="text">${esc(p["benefits / description"])}</p>
+      <div class="price ${changed ? "flash" : ""}">${d.price > 0 ? count(from, d.price, 1) + (d.off ? `<span class="old">${rupees(d.original)}</span>` : "") : "Price on request"}</div>
+      ${d.off ? `<p class="save">Save ${rupees(d.original - d.price)} (${count(0, d.percent, "")}% off)</p>` : ""}
+      ${stock(p["quantity / stock"])}
+      <button type="button" class="view">Quick view</button>
+    </div></article>`;
+}
+
+function countUp(el) {
+  const a = Number(el.dataset.from), b = Number(el.dataset.to), start = performance.now();
+  if (calm || a === b) return;
+  (function step(now) {
+    const t = Math.min(Math.max((now - start) / 800, 0), 1), v = Math.round(a + (b - a) * t);
+    el.textContent = el.dataset.money ? rupees(v) : v;
+    if (t < 1) requestAnimationFrame(step);
+  })(start);
+}
+
+function show(el) { el.classList.add("show"); el.querySelectorAll("[data-to]").forEach(countUp); }
+const watcher = window.IntersectionObserver && new IntersectionObserver(list => list.forEach(e => {
+  if (e.isIntersecting) { show(e.target); watcher.unobserve(e.target); }
+}), { threshold: .1 });
+
+const inTab = (p, tab) => tab === "All" || (tab === "Offers" ? details(p).isOffer : key(p.category) === key(tab));
+
+function tabs() {
+  const names = ["All", "Offers", ...CATEGORIES];
+  products.forEach(p => { if (p.category && !names.some(n => key(n) === key(p.category))) names.push(p.category); });
+  if (!names.includes(active)) active = "All";
+  $("tabs").innerHTML = '<span id="pill"></span>' + names.map(n =>
+    `<button type="button" class="${n === "Offers" ? "offers" : ""}" data-tab="${esc(n)}" aria-pressed="${n === active}">${esc(n === "All" ? "All Products" : n)} (${products.filter(p => inTab(p, n)).length})</button>`).join("");
+  movePill();
+}
+
+function movePill() {
+  const b = $("tabs").querySelector('[aria-pressed="true"]'), pill = $("pill");
+  if (!b) return;
+  pill.style.width = b.offsetWidth + "px";
+  pill.style.height = b.offsetHeight + "px";
+  pill.style.transform = `translate(${b.offsetLeft}px,${b.offsetTop}px)`;
+}
+
+function grid() {
+  const list = products.filter(p => inTab(p, active));
+  $("products").innerHTML = list.map(p => card(p, products.indexOf(p))).join("") || `<p>${active === "Offers" ? "No offers right now." : "No products available right now."}</p>`;
+  $("products").querySelectorAll(".card").forEach(c => watcher ? watcher.observe(c) : show(c));
+  list.forEach(p => seen[p["product name"]] = details(p).price);
+}
+
+$("tabs").addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  active = b.dataset.tab;
+  $("tabs").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  movePill();
+  $("products").classList.add("out");
+  setTimeout(() => { grid(); $("products").classList.remove("out"); }, calm ? 0 : 170);
+});
+
+$("products").addEventListener("click", e => {
+  const b = e.target.closest(".view");
+  if (!b) return;
+  const r = document.createElement("span"), box = b.getBoundingClientRect();
+  r.className = "ripple";
+  r.style.left = e.clientX - box.left + "px";
+  r.style.top = e.clientY - box.top + "px";
+  b.appendChild(r);
+  setTimeout(() => {
+    r.remove();
+    $("detail").innerHTML = card(products[b.closest(".card").dataset.i], 0);
+    $("quick").showModal();
+  }, 250);
+});
+$("close").addEventListener("click", () => $("quick").close());
+
+/* Micro-tilt that follows the pointer or finger */
+let tilted;
+function level() { if (tilted) { tilted.style.setProperty("--x", "0deg"); tilted.style.setProperty("--y", "0deg"); } }
+$("products").addEventListener("pointermove", e => {
+  const c = e.target.closest(".card");
+  if (c !== tilted) level();
+  tilted = c;
+  if (!c || calm) return;
+  const r = c.getBoundingClientRect();
+  c.style.setProperty("--x", ((.5 - (e.clientY - r.top) / r.height) * 4).toFixed(1) + "deg");
+  c.style.setProperty("--y", (((e.clientX - r.left) / r.width - .5) * 4).toFixed(1) + "deg");
+});
+["pointerleave", "pointerup", "pointercancel"].forEach(t => $("products").addEventListener(t, level));
+addEventListener("resize", movePill);
+
+/* Live data from Google Sheets */
 function loadSheet() {
   return new Promise((resolve, reject) => {
-    const callback = "sheetData" + Date.now();
-    const script = document.createElement("script");
-
-    function finish() {
-      clearTimeout(timer);
-      script.remove();
-      window[callback] = () => {};  /* ignore late replies */
-    }
-    const timer = setTimeout(() => {
-      finish(); reject(new Error("Google did not reply"));
-    }, 10000);
-
-    window[callback] = data => {
-      finish();
-      data.status === "error"
-        ? reject(new Error("Google could not read the sheet"))
-        : resolve(data.table);
-    };
-    script.onerror = () => {
-      finish(); reject(new Error("Could not reach Google Sheets"));
-    };
+    const callback = "sheetData" + Date.now(), script = document.createElement("script");
+    const finish = () => { clearTimeout(timer); script.remove(); window[callback] = () => {}; };
+    const fail = m => { finish(); reject(new Error(m)); };
+    const timer = setTimeout(() => fail("Google did not reply"), 10000);
+    window[callback] = data => data.status === "error" ? fail("Google could not read the sheet") : (finish(), resolve(data.table));
+    script.onerror = () => fail("Could not reach Google Sheets");
     script.src = SHEET_URL + "&tqx=out:json;responseHandler:" + callback;
     document.head.appendChild(script);
   });
 }
 
-/* Turn the Google table into a list of products */
-function toProducts(table) {
-  const headers = table.cols.map(c => (c.label || "").trim().toLowerCase());
-  const items = table.rows.map(row => {
-    const item = {};
-    headers.forEach((h, i) => {
-      const cell = row.c[i];
-      item[h] = cell && cell.v != null ? String(cell.v).trim() : "";
-    });
-    return item;
-  });
-  return { headers, items };
-}
-
-function escapeHTML(value) {
-  return String(value == null ? "" : value).replace(/[&<>"']/g, c => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-  })[c]);
-}
-
-function money(value) {
-  const clean = String(value || "").replace(/[₹,\s]/g, "");
-  const n = Number(clean);
-  return clean !== "" && Number.isFinite(n) ? "₹" + n.toLocaleString("en-IN") : "";
-}
-
-function cardHTML(p) {
-  const name = escapeHTML(p["product name"]);
-  const original = money(p["original price (inr)"]);
-  const offer = money(p["offer price (inr)"]);
-  const qty = p["quantity / stock"] || "";
-  const image = (p["image url"] || "").replace(
-    /^https:\/\/drive\.google\.com\/(?:file\/d\/|open\?id=)([\w-]+).*$/,
-    "https://drive.google.com/thumbnail?id=$1&sz=w600");
-
-  const imageHTML = /^https:\/\/[^\s"'<>]+$/i.test(image)
-    ? `<img class="product-image" src="${escapeHTML(image)}" alt="${name}" loading="lazy"
-         onerror="this.outerHTML='<div class=&quot;placeholder&quot;>KODIWARAN</div>'">`
-    : `<div class="placeholder">KODIWARAN</div>`;
-
-  const priceHTML = offer
-    ? `<div class="price">${offer}<span class="old-price">${original}</span>
-         <div class="offer">SPECIAL OFFER</div></div>`
-    : `<div class="price">${original || "Price on enquiry"}</div>`;
-
-  let stockHTML = `<p class="stock">Contact for availability</p>`;
-  if (qty !== "") {
-    stockHTML = Number(qty) <= 0 || /sold|out of stock/i.test(qty)
-      ? `<p class="stock sold">SOLD OUT</p>`
-      : `<p class="stock">Available: ${escapeHTML(qty)}</p>`;
-  }
-
-  return `<article class="card">
-    ${imageHTML}
-    <h3>${name}</h3>
-    <p class="benefits">${escapeHTML(p["benefits / description"])}</p>
-    ${priceHTML}
-    ${stockHTML}
-  </article>`;
-}
-
-/* Categories from your sheet's dropdown list */
-const CATEGORIES = ["Glycerine soap", "Face Wash", "Shampoo", "Lip Balm"];
-
-let allProducts = [];
-let activeCategory = "All";
-
-const key = text => String(text || "").trim().toLowerCase();
-
-function renderProducts() {
-  /* Any new category typed in the sheet gets its own button too */
-  const names = [...CATEGORIES];
-  allProducts.forEach(p => {
-    if (p.category && !names.some(n => key(n) === key(p.category))) {
-      names.push(p.category);
-    }
-  });
-  if (activeCategory !== "All" && !names.includes(activeCategory)) activeCategory = "All";
-
-  /* Items appear one by one */
-  document.getElementById("filters").innerHTML = ["All", ...names].map((n, i) =>
-    `<button type="button" data-category="${escapeHTML(n)}"
-       style="animation-delay:${i * 0.1}s"
-       aria-pressed="${n === activeCategory}">${escapeHTML(n === "All" ? "All products" : n)}</button>`
-  ).join("");
-
-  document.getElementById("menuLabel").textContent = activeCategory === "All" ? "All products" : activeCategory;
-
-  const shown = activeCategory === "All"
-    ? allProducts
-    : allProducts.filter(p => key(p.category) === key(activeCategory));
-
-  document.getElementById("products").innerHTML = shown.length ? shown.map(cardHTML).join("")
-    : "<p>No products available right now.</p>";
-}
-
-document.addEventListener("click", event => {
-  if (!event.target.closest(".menu")) openMenu(false);
-});
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape") openMenu(false);
-});
-
-function openMenu(open) {
-  document.getElementById("filters").hidden = !open;
-  document.getElementById("menuButton").setAttribute("aria-expanded", open);
-}
-
-document.getElementById("menuButton").addEventListener("click", () => {
-  openMenu(document.getElementById("filters").hidden);
-});
-
-document.getElementById("filters").addEventListener("click", event => {
-  const button = event.target.closest("button");
-  if (!button) return;
-  activeCategory = button.dataset.category;
-  openMenu(false);
-  renderProducts();
-  document.getElementById("menuButton").focus();
-
-  /* Replay the card animation on each choice */
-  const grid = document.getElementById("products");
-  grid.classList.remove("animate");
-  void grid.offsetWidth;
-  grid.classList.add("animate");
-});
-
-async function loadProducts() {
+async function refresh() {
   if (loading) return;
   loading = true;
-  const status = document.getElementById("status");
-
   try {
-    const table = await loadSheet();
-    const json = JSON.stringify(table);
-
-    /* Redraw only when the sheet changes: add, edit or delete */
+    const table = await loadSheet(), json = JSON.stringify(table);
     if (json !== lastData) {
-      const data = toProducts(table);
-      if (!data.headers.includes("product name")) {
-        throw new Error('Column "Product Name" not found');
-      }
-      allProducts = data.items.filter(p => p["product name"]);
-      renderProducts();
+      const heads = table.cols.map(c => key(c.label));
+      if (!heads.includes("product name")) throw new Error('Column "Product Name" not found');
+      products = table.rows.map(row => {
+        const item = {};
+        heads.forEach((h, i) => { const c = row.c[i]; item[h] = c && c.v != null ? String(c.v).trim() : ""; });
+        return item;
+      }).filter(p => p["product name"]);
+      tabs();
+      grid();
       lastData = json;
     }
-
-    status.textContent = "";
+    $("status").textContent = "";
   } catch (error) {
-    status.textContent = "Unable to update: " + error.message + ". Retrying...";
-    console.error(error);
+    $("status").textContent = "Unable to update: " + error.message + ". Retrying...";
   } finally {
     loading = false;
   }
 }
-
-document.getElementById("year").textContent = new Date().getFullYear();
-
-loadProducts();
-setInterval(loadProducts, REFRESH_TIME);
-
-/* Refresh at once when the visitor returns to the page */
-document.addEventListener("visibilitychange", () => {
-  if (!document.hidden) loadProducts();
-});
+refresh();
+setInterval(refresh, 15000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
 </script>
 </body>
 </html>
